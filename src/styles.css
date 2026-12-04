@@ -1,0 +1,20 @@
+:root {
+  --pino: #123b36;      /* texto y fondos oscuros */
+  --bruma: #eef5f2;     /* fondo suave de secciones alternas */
+  --agua: #1f7a7a;      /* acento principal */
+  --ambar: #f0a93b;     /* botón de conversión */
+  --linea: #d3e2dc;
+  --suave: #4a6560;     /* texto secundario */
+  --fondo: #fbfcfb;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font-family: 'Figtree', system-ui, sans-serif; color: var(--pino); background: var(--fondo); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .6em; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; }
+a { color: var(--agua); }
+:focus-visible { outline: 3px solid var(--agua); outline-offset: 2px; }
+.boton { display: inline-block; padding: .75em 1.4em; border-radius: 999px; background: var(--ambar); color: var(--pino); font-weight: 700; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.boton:hover { filter: brightness(.95); }
