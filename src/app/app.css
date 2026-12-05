@@ -26,3 +26,32 @@ nav a:hover { color: var(--agua); }
   .barra { justify-content: space-between; }
   .hero, .formulario { grid-template-columns: 1fr; padding-top: 2.5rem; }
 }
+
+/* Contenido de secciones */
+.intro { color: var(--suave); max-width: 60ch; }
+.dolores, .modulos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; margin-top: 2rem; }
+.dolores article, .modulos article { padding: 1.2rem 0; border-top: 2px solid var(--agua); }
+.dolores h3, .modulos h3, .pasos h3, .beneficios h3 { font-size: 1.15rem; margin-bottom: .35rem; }
+.dolores p, .modulos p, .pasos p, .beneficios p { margin: 0; color: var(--suave); max-width: 60ch; }
+.proximamente { margin-left: .4rem; padding: .1em .6em; border-radius: 999px; background: var(--bruma); color: var(--agua); font-size: .75rem; font-weight: 700; vertical-align: middle; }
+
+.pasos { list-style: none; counter-reset: paso; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 0; margin: 2rem auto 1rem; }
+.pasos li { counter-increment: paso; }
+.pasos li::before { content: counter(paso); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-bottom: .8rem; border-radius: 50%; background: var(--pino); color: #fff; font-weight: 800; }
+.cierre { color: var(--suave); }
+
+.ancla { font-size: 1.25rem; font-weight: 700; color: var(--agua); margin-top: 0; }
+.beneficios { list-style: none; padding: 0; margin: 1.5rem auto; display: grid; gap: 1.2rem; }
+.beneficios li { padding-left: 1rem; border-left: 4px solid var(--ambar); }
+.respaldo { color: var(--suave); font-size: .85rem; max-width: 70ch; }
+
+.incluye { padding-left: 1.2rem; max-width: 60ch; }
+.incluye li { margin-bottom: .4rem; }
+.faq { margin-top: 2rem; max-width: 70ch; border-top: 1px solid var(--linea); }
+.faq details { padding: .9rem 0; border-bottom: 1px solid var(--linea); }
+.faq summary { cursor: pointer; font-weight: 700; }
+.faq p { margin: .6rem 0 0; color: var(--suave); }
+
+@media (max-width: 800px) {
+  .dolores, .modulos, .pasos { grid-template-columns: 1fr; }
+}
