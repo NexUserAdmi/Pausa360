@@ -1,0 +1,16 @@
+dialog { border: 0; border-radius: 20px; padding: 0; width: min(92vw, 440px); background: var(--fondo); color: var(--pino); }
+dialog::backdrop { background: rgba(18, 59, 54, .65); }
+.caja { position: relative; padding: 2rem 1.5rem 1.5rem; text-align: center; }
+h2 { font-size: 1.3rem; margin-bottom: 1rem; }
+.cerrar { position: absolute; top: .5rem; right: .7rem; width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; background: transparent; color: var(--pino); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.cerrar:hover { background: var(--bruma); }
+.aviso, .progreso { color: var(--suave); font-size: .85rem; }
+
+.escenario { position: relative; width: 220px; height: 220px; margin: 0 auto 1rem; display: grid; place-items: center; }
+.circulo { position: absolute; inset: 0; border-radius: 50%; background: var(--agua); opacity: .85; transform: scale(.55); transition-property: transform; transition-timing-function: ease-in-out; }
+.cuenta { position: relative; color: #fff; font-size: 2.2rem; font-weight: 800; }
+.fase { font-size: 1.3rem; font-weight: 700; margin: .3rem 0; }
+.mensaje { color: var(--agua); font-weight: 500; margin: 0 0 .5rem; min-height: 1.6em; }
+
+.acciones { display: grid; gap: .7rem; justify-items: center; margin-top: 1.2rem; }
+@media (prefers-reduced-motion: reduce) { .circulo { transition: none !important; } }

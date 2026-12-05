@@ -10,7 +10,6 @@ nav a:hover { color: var(--agua); }
 .etiqueta { color: var(--agua); font-weight: 700; margin: 0 0 1rem; }
 .sub { font-size: 1.15rem; color: var(--suave); max-width: 55ch; }
 .confianza { color: var(--suave); font-size: .9rem; margin-top: 1rem; }
-.pendiente { min-height: 280px; display: grid; place-items: center; text-align: center; padding: 1rem; border: 2px dashed var(--linea); border-radius: 16px; color: var(--suave); }
 
 .seccion { padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
 .alterna { max-width: none; background: var(--bruma); }
@@ -55,3 +54,5 @@ nav a:hover { color: var(--agua); }
 @media (max-width: 800px) {
   .dolores, .modulos, .pasos { grid-template-columns: 1fr; }
 }
+.acciones { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+.prueba { margin-top: .8rem; }

@@ -18,10 +18,13 @@
       <p class="etiqueta">Bienestar laboral para equipos de atención al paciente · Clínicas privadas de Piura</p>
       <h1>Que tu equipo haga pausas reales, sin dejar de atender.</h1>
       <p class="sub">Micro-pausas activas de 1, 3 y 5 minutos para el personal de admisión, recepción y atención al paciente. Sin equipos especiales y sin descuidar la atención.</p>
-      <a class="boton" href="#formulario" (click)="clicCta()">Solicitar piloto gratuito</a>
+      <div class="acciones">
+        <a class="boton" href="#formulario" (click)="clicCta()">Solicitar piloto gratuito</a>
+        <button type="button" class="boton boton-sec" (click)="abrirSos()">Probar Pausa SOS (60 s)</button>
+      </div>
       <p class="confianza">Piloto gratuito de 15 días · Sin instalaciones · Pensado para Piura</p>
     </div>
-    <div class="pendiente" aria-label="Espacio para el mockup">Mockup de laptop y celular (pendiente)</div>
+    <app-mockup-hero />
   </section>
 
   <section id="problema" class="seccion">
@@ -71,6 +74,7 @@
       <article>
         <h3>Pausa SOS: reinicio inmediato</h3>
         <p>Un clic y una guía de 60 segundos para bajar las revoluciones en momentos críticos.</p>
+        <button type="button" class="boton boton-sec prueba" (click)="abrirSos()">Pruébala ahora</button>
       </article>
       <article>
         <h3>Retos y Mi Progreso <span class="proximamente">Próximamente</span></h3>
@@ -120,3 +124,5 @@
   <p><strong>Pausa Activa 360</strong> — Proyecto de Innovación Empresarial · Planificación de Procesos Estratégicos de Recursos Humanos · Zegel · Piura, 2026</p>
   <p><small>Prototipo académico. Las pausas de bienestar no reemplazan atención médica o psicológica profesional.</small></p>
 </footer>
+
+<app-pausa-sos />
