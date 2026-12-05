@@ -3,7 +3,8 @@ import { SCRIPT_URL } from './config';
 
 export type NombreEvento =
   | 'visita' | 'clic_sos' | 'sos_completada'
-  | 'clic_cta' | 'inicio_form' | 'envio_form';
+  | 'clic_cta' | 'inicio_form' | 'envio_form'
+  | 'piloto_visita' | 'pausa_reproducida';
 
 const CANALES = ['whatsapp', 'email', 'facebook', 'sms'];
 
@@ -13,6 +14,8 @@ export class Tracking {
   readonly canal = this.leerCanal();
   /** Id aleatorio por visitante (por pestaña) para contar visitas únicas. */
   readonly sesion = this.leerSesion();
+  /** Código de la clínica del piloto, tomado del link (?clinica=nombre). */
+  readonly clinica = this.leerClinica();
 
   evento(evento: NombreEvento): void {
     void this.enviar({ tipo: 'evento', evento, canal: this.canal, sesion: this.sesion });
@@ -21,6 +24,11 @@ export class Tracking {
   /** Devuelve true si no hubo error de red (con no-cors no se puede leer la respuesta). */
   async lead(datos: Record<string, unknown>): Promise<boolean> {
     return this.enviar({ tipo: 'lead', ...datos, canal: this.canal, consentimiento: true });
+  }
+
+  /** Registro anónimo de "Mi progreso" (1 a 5 antes y después de una pausa). */
+  async progreso(d: { antes: number; despues: number; pausa: string }): Promise<boolean> {
+    return this.enviar({ tipo: 'progreso', ...d, clinica: this.clinica, sesion: this.sesion });
   }
 
   private async enviar(cuerpo: object): Promise<boolean> {
@@ -45,6 +53,14 @@ export class Tracking {
     const canal = CANALES.includes(delLink) ? delLink : (guardado ?? 'directo');
     this.guardar('pa360_canal', canal);
     return canal;
+  }
+
+  private leerClinica(): string {
+    const delLink = (new URLSearchParams(window.location.search).get('clinica') ?? '')
+      .toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+    const clinica = delLink || this.guardado('pa360_clinica') || 'sin-codigo';
+    this.guardar('pa360_clinica', clinica);
+    return clinica;
   }
 
   private leerSesion(): string {

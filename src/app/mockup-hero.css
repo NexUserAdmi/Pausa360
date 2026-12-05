@@ -15,7 +15,7 @@ figcaption { margin-top: .8rem; text-align: center; color: var(--suave); font-si
 .movil { position: absolute; right: 0; bottom: 0; width: 29%; padding: 5px; border-radius: 22px; background: var(--pino); box-shadow: 0 10px 28px rgba(18, 59, 54, .35); }
 .movil .vista { aspect-ratio: 9 / 19; container-type: inline-size; overflow: hidden; border-radius: 17px; background: #fff; }
 
-/* Pantalla de la app. Tamaños en em: cada dispositivo fija su font-size. */
+/* Pantalla de la app (se reutiliza en ambos). Tamaños en em: cada dispositivo fija su font-size. */
 .app { height: 100%; padding: 1.1em 1.3em; background: var(--fondo); color: var(--pino); line-height: 1.25; }
 .laptop .app { font-size: 3.1cqw; }
 .movil .app { font-size: 6.4cqw; padding: 1.5em 1.1em; }

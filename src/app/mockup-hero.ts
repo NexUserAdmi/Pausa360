@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component } from '@angular/core';
 
+/** Vista previa decorativa de la plataforma: laptop y celular con la pantalla de bienvenida. */
 @Component({
   selector: 'app-mockup-hero',
   imports: [NgTemplateOutlet],

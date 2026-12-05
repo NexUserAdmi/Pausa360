@@ -1,0 +1,25 @@
+:host { display: block; }
+.barra { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 1.5rem; border-bottom: 1px solid var(--linea); }
+main { max-width: 720px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+section { padding: 1.5rem 0; border-bottom: 1px solid var(--linea); }
+h3 { font-size: 1.05rem; margin: 1.2rem 0 .4rem; color: var(--agua); }
+.intro { color: var(--suave); }
+.item { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .6rem 0; }
+.item > div { flex: 1 1 220px; }
+audio { max-width: 100%; }
+.pronto { color: var(--suave); font-size: .9rem; font-style: italic; }
+.reto { padding-left: 1rem; border-left: 4px solid var(--ambar); margin: 1rem 0; }
+.reto h3 { margin-top: 0; color: var(--pino); }
+form { display: grid; gap: 1.2rem; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 700; margin-bottom: .4rem; }
+.escala { display: flex; gap: .6rem; }
+.escala label { display: flex; align-items: center; gap: .3rem; padding: .5rem .9rem; border: 1px solid #9db8b0; border-radius: 999px; cursor: pointer; }
+.escala label:has(input:checked) { background: var(--pino); color: #fff; border-color: var(--pino); }
+.escala input { accent-color: var(--ambar); }
+small { color: var(--suave); }
+.campo { display: grid; gap: .3rem; font-weight: 500; }
+select { font: inherit; padding: .65em .8em; border: 1px solid #9db8b0; border-radius: 8px; background: #fff; color: var(--pino); }
+.error { color: #b3261e; font-weight: 500; margin: 0; }
+.exito { padding: .8rem 1rem; background: var(--bruma); border-radius: 12px; font-weight: 500; }
+button[type='submit'] { justify-self: start; }

@@ -18,3 +18,4 @@ a { color: var(--agua); }
 :focus-visible { outline: 3px solid var(--agua); outline-offset: 2px; }
 .boton { display: inline-block; padding: .75em 1.4em; border-radius: 999px; background: var(--ambar); color: var(--pino); font-weight: 700; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .boton:hover { filter: brightness(.95); }
+.boton-sec { background: transparent; color: var(--pino); border: 2px solid var(--pino); }

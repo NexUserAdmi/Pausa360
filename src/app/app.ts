@@ -1,21 +1,32 @@
-import { Component, inject, viewChild } from '@angular/core';
+import { Component, inject, signal, viewChild } from '@angular/core';
 import { LeadForm } from './lead-form';
+import { MockupHero } from './mockup-hero';
 import { PausaSos } from './pausa-sos';
 import { Tracking } from './tracking';
-import { MockupHero } from './mockup-hero';
+import { Piloto } from './piloto';
 
 @Component({
   selector: 'app-root',
-  imports: [LeadForm, MockupHero, PausaSos],
+  imports: [LeadForm, MockupHero, PausaSos, Piloto],
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
   private readonly tracking = inject(Tracking);
-  private readonly sos = viewChild.required(PausaSos);
+  private readonly sos = viewChild(PausaSos);
+
+  /** La página del piloto vive en el link con #/piloto y no está enlazada desde la principal. */
+  readonly enPiloto = signal(location.hash.startsWith('#/piloto'));
 
   constructor() {
-    this.tracking.evento('visita');
+    if (!this.enPiloto()) this.tracking.evento('visita');
+    window.addEventListener('hashchange', () => {
+      const piloto = location.hash.startsWith('#/piloto');
+      if (piloto !== this.enPiloto()) {
+        this.enPiloto.set(piloto);
+        window.scrollTo(0, 0);
+      }
+    });
   }
 
   clicCta(): void {
@@ -23,6 +34,6 @@ export class App {
   }
 
   abrirSos(): void {
-    this.sos().abrir();
+    this.sos()?.abrir();
   }
 }
