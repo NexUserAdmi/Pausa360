@@ -11,13 +11,13 @@ import { Tracking } from './tracking';
   styleUrl: './piloto.css',
   template: `
     <header class="barra">
-      <strong>🪷 Pausa Activa 360 · Material del piloto</strong>
+      <strong>🪷 Pausa Activa 360 · Material piloto</strong>
       <a href="#inicio">Ir a la página principal</a>
     </header>
 
     <main>
       <section>
-        <h1>Tus pausas del piloto</h1>
+        <h1>Tus pausas (piloto)</h1>
         <p class="intro">Elige la pausa que necesitas y el tiempo que tienes. Puedes hacerlas sentado/a, sin salir de tu puesto. Si sientes dolor o mareo, detente.</p>
         <button type="button" class="boton" (click)="sos().abrir()">Pausa SOS · 60 segundos</button>
       </section>
