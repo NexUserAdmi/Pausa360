@@ -26,8 +26,8 @@ export class Tracking {
     return this.enviar({ tipo: 'lead', ...datos, canal: this.canal, consentimiento: true });
   }
 
-  /** Registro anónimo de "Mi progreso" (1 a 5 antes y después de una pausa). */
-  async progreso(d: { antes: number; despues: number; pausa: string }): Promise<boolean> {
+  /** Registro anónimo de "¿cómo te sientes ahora?" después de una pausa. */
+  async progreso(d: { estado: string; pausa: string; minutos: number; resultado: string }): Promise<boolean> {
     return this.enviar({ tipo: 'progreso', ...d, clinica: this.clinica, sesion: this.sesion });
   }
 

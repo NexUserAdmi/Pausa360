@@ -23,7 +23,11 @@ import { Component } from '@angular/core';
     <ng-template #pantalla>
       <div class="app">
         <div class="barra-app">
-          <span class="marca"><span>🪷</span> <span class="nombre">Pausa Activa 360</span></span>
+          <span class="marca">
+          <span>
+            <img src="logo/logo-svg.svg" alt="Descripción" width="20">
+          </span>
+          <span class="nombre">Pausa Activa 360</span></span>
           <span class="sos">SOS</span>
         </div>
         <p class="saludo">¡Hola! ¿Cómo te sientes hoy?</p>

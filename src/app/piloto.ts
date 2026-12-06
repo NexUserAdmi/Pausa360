@@ -1,101 +1,108 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, inject, signal, viewChild } from '@angular/core';
-import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { PausaSos } from './pausa-sos';
-import { EMOCIONALES, PAUSA_COMPLETA, Pausa, RETOS, ZONAS } from './piloto-datos';
+import { DURACIONES, ESTADOS, Estado, Minutos, Pausa, RETOS, RUTA, SEMANA_ACTUAL, TODAS, disponible } from './piloto-datos';
 import { Tracking } from './tracking';
+
+type Resultado = 'mejor' | 'igual' | 'peor';
 
 @Component({
   selector: 'app-piloto',
-  imports: [NgTemplateOutlet, ReactiveFormsModule, PausaSos],
+  imports: [NgTemplateOutlet, PausaSos],
   styleUrl: './piloto.css',
   template: `
     <header class="barra">
-      <strong>🪷 Pausa Activa 360 · Material piloto</strong>
-      <a href="#inicio">Ir a la página principal</a>
+      <a class="logo" href="#inicio">
+        <span aria-hidden="true">
+          <img src="logo/logo-svg.svg" alt="Descripción" width="70">
+        </span>
+        <span><strong>Pausa Activa 360 · Piloto</strong></span>
+      </a>
+      <a href="#inicio">Página principal</a>
     </header>
 
     <main>
-      <section>
-        <h1>Tus pausas (piloto)</h1>
-        <p class="intro">Elige la pausa que necesitas y el tiempo que tienes. Puedes hacerlas sentado/a, sin salir de tu puesto. Si sientes dolor o mareo, detente.</p>
-        <button type="button" class="boton" (click)="sos().abrir()">Pausa SOS · 60 segundos</button>
-      </section>
+      @if (reto) {
+        <p class="reto"><strong>Reto de la semana: {{ reto.titulo }}.</strong> {{ reto.texto }}</p>
+      }
 
-      <section>
-        <h2>Pausas activas por zona de tensión</h2>
-        @for (z of zonas; track z.id) {
-          <h3>{{ z.nombre }}</h3>
-          @for (p of z.pausas; track p.id) {
-            <ng-container *ngTemplateOutlet="item; context: { $implicit: p }" />
+      @if (!estado()) {
+        <h1>¿Cómo te sientes ahora mismo?</h1>
+        <div class="rejilla">
+          @for (e of estados; track e.id) {
+            <button type="button" class="opcion" (click)="elegirEstado(e.id)">
+              <strong>{{ e.texto }}</strong><small>{{ e.ayuda }}</small>
+            </button>
+          }
+        </div>
+      } @else if (!pausa()) {
+        @if (opciones().length === 0) {
+          <h1>Estamos preparando estas pausas</h1>
+          <p>Todavía no hay audio para esta opción. Mientras tanto, prueba la Pausa SOS o mira todas las pausas.</p>
+          <button type="button" class="boton" (click)="sos().abrir()">Pausa SOS · 60 segundos</button>
+        } @else {
+          <h1>¿Cuánto tiempo tienes?</h1>
+          <div class="fila">
+            @for (m of opciones(); track m) {
+              <button type="button" class="opcion tiempo" (click)="tiempo.set(m)">{{ m }} {{ m === 1 ? 'minuto' : 'minutos' }}</button>
+            }
+          </div>
+        }
+        <button type="button" class="enlace" (click)="reiniciar()">← Cambiar cómo me siento</button>
+      } @else {
+        <h1>{{ pausa()!.titulo }}</h1>
+        <p class="duracion">{{ pausa()!.minutos }} {{ pausa()!.minutos === 1 ? 'minuto' : 'minutos' }}</p>
+        @if (pausa()!.sos) {
+          <button type="button" class="boton" (click)="sos().abrir()">Comenzar Pausa SOS</button>
+        } @else {
+          <ng-container *ngTemplateOutlet="reproductor; context: { $implicit: pausa() }" />
+        }
+
+        <h2>¿Cómo te sientes ahora?</h2>
+        @if (registrado()) {
+          <p class="exito" role="status">¡Gracias! Tu respuesta quedó guardada.</p>
+          <button type="button" class="boton" (click)="reiniciar()">Hacer otra pausa</button>
+        } @else {
+          <div class="fila">
+            <button type="button" class="opcion tiempo" (click)="responder('mejor')">🙂 Mejor</button>
+            <button type="button" class="opcion tiempo" (click)="responder('igual')">😐 Igual</button>
+            <button type="button" class="opcion tiempo" (click)="responder('peor')">🙁 Peor</button>
+          </div>
+          @if (falloEnvio()) { <p class="error" role="alert">No pudimos guardar tu respuesta. Inténtalo de nuevo.</p> }
+          <button type="button" class="enlace" (click)="reiniciar()">← Elegir otra pausa</button>
+        }
+      }
+
+      <button type="button" class="sos-fijo" (click)="sos().abrir()">Pausa SOS</button>
+
+      <details class="todas">
+        <summary>Ver todas las pausas</summary>
+        @for (g of todas; track g.titulo) {
+          <h3>{{ g.titulo }}</h3>
+          @for (p of g.pausas; track p.id) {
+            <div class="item">
+              <strong>{{ p.titulo }}</strong>
+              @if (p.sos) {
+                <button type="button" class="enlace" (click)="sos().abrir()">Abrir guía</button>
+              } @else {
+                <ng-container *ngTemplateOutlet="reproductor; context: { $implicit: p }" />
+              }
+            </div>
           }
         }
-        <h3>Pausa completa</h3>
-        <ng-container *ngTemplateOutlet="item; context: { $implicit: completa }" />
-      </section>
+      </details>
 
-      <section>
-        <h2>Bienestar emocional</h2>
-        <p class="intro">Para escuchar con audífonos o parlante, sin mirar el celular.</p>
-        @for (p of emocionales; track p.id) {
-          <ng-container *ngTemplateOutlet="item; context: { $implicit: p }" />
-        }
-      </section>
-
-      <section>
-        <h2>Reto de la semana</h2>
-        @for (r of retos; track r.semana) {
-          <article class="reto"><h3>Semana {{ r.semana }} · {{ r.titulo }}</h3><p>{{ r.texto }}</p></article>
-        }
-      </section>
-
-      <section>
-        <h2>Mi progreso</h2>
-        <p class="intro">Después de una pausa, cuéntanos cómo te sientes. Es anónimo: la jefatura solo verá resultados del grupo.</p>
-        @if (guardado()) {
-          <p class="exito" role="status">¡Gracias! Tu registro quedó guardado.</p>
-        }
-        <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
-          <fieldset>
-            <legend>¿Cómo te sentías ANTES de la pausa?</legend>
-            <div class="escala">
-              @for (n of escala; track n) {
-                <label><input type="radio" formControlName="antes" [value]="n" />{{ n }}</label>
-              }
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>¿Cómo te sientes AHORA?</legend>
-            <div class="escala">
-              @for (n of escala; track n) {
-                <label><input type="radio" formControlName="despues" [value]="n" />{{ n }}</label>
-              }
-            </div>
-            <small>1 = muy tenso/a · 5 = muy tranquilo/a</small>
-          </fieldset>
-          <label class="campo">¿Qué pausa hiciste?
-            <select formControlName="pausa">
-              <option value="" disabled>Selecciona una</option>
-              @for (o of opciones; track o) { <option [value]="o">{{ o }}</option> }
-            </select>
-          </label>
-          @if (form.touched && form.invalid) { <p class="error">Completa las tres preguntas.</p> }
-          @if (falloEnvio()) { <p class="error" role="alert">No pudimos guardar tu registro. Inténtalo de nuevo.</p> }
-          <button type="submit" class="boton" [disabled]="enviando()">{{ enviando() ? 'Guardando…' : 'Guardar mi progreso' }}</button>
-        </form>
-      </section>
+      <p class="aviso">Si sientes dolor o mareo, detente. Estas pausas no reemplazan atención médica ni psicológica.</p>
     </main>
 
-    <ng-template #item let-p>
-      <div class="item">
-        <div><strong>{{ p.titulo }}</strong></div>
-        @if (p.archivo) {
-          <audio controls preload="none" [src]="'audio/' + p.archivo" (play)="reproducida(p)"></audio>
-        } @else {
-          <span class="pronto">Audio en preparación</span>
-        }
-        @if (p.enlace) { <a [href]="p.enlace" target="_blank" rel="noopener">Ver video</a> }
-      </div>
+    <ng-template #reproductor let-p>
+      @if (p.archivo) {
+        <audio controls preload="none" [src]="'audio/' + p.archivo" (play)="reproducida(p)" (error)="falloAudio.set(true)"></audio>
+        @if (falloAudio()) { <p class="error">No pudimos cargar el audio. Revisa tu conexión.</p> }
+      } @else {
+        <span class="pronto">Audio en preparación</span>
+      }
+      @if (p.enlace) { <a [href]="p.enlace" target="_blank" rel="noopener">Ver video</a> }
     </ng-template>
 
     <app-pausa-sos />
@@ -103,48 +110,63 @@ import { Tracking } from './tracking';
 })
 export class Piloto {
   private readonly tracking = inject(Tracking);
-  private readonly fb = inject(NonNullableFormBuilder);
   protected readonly sos = viewChild.required(PausaSos);
 
-  readonly zonas = ZONAS;
-  readonly completa = PAUSA_COMPLETA;
-  readonly emocionales = EMOCIONALES;
-  readonly retos = RETOS;
-  readonly escala = [1, 2, 3, 4, 5];
-  readonly opciones = [
-    ...ZONAS.flatMap((z) => z.pausas), PAUSA_COMPLETA, ...EMOCIONALES,
-  ].map((p) => p.titulo).concat('Pausa SOS (60 s)');
+  readonly estados = ESTADOS;
+  readonly todas = TODAS;
+  readonly reto = RETOS.find((r) => r.semana === SEMANA_ACTUAL);
 
-  readonly enviando = signal(false);
-  readonly guardado = signal(false);
+  readonly estado = signal<Estado | null>(null);
+  readonly tiempo = signal<Minutos | null>(null);
+  readonly registrado = signal(false);
   readonly falloEnvio = signal(false);
+  readonly falloAudio = signal(false);
   private readonly contadas = new Set<string>();
 
-  readonly form = this.fb.group({
-    antes: [0, Validators.min(1)],
-    despues: [0, Validators.min(1)],
-    pausa: ['', Validators.required],
+  /** Solo los tiempos que tienen audio para el estado elegido. */
+  readonly opciones = computed<Minutos[]>(() => {
+    const e = this.estado();
+    return e ? DURACIONES.filter((m) => disponible(RUTA[e][m])) : [];
+  });
+
+  readonly pausa = computed<Pausa | undefined>(() => {
+    const e = this.estado();
+    const t = this.tiempo();
+    return e && t ? RUTA[e][t] : undefined;
   });
 
   constructor() {
     this.tracking.evento('piloto_visita');
-    this.form.valueChanges.subscribe(() => this.guardado.set(false));
+  }
+
+  elegirEstado(e: Estado): void {
+    this.estado.set(e);
+    this.registrado.set(false);
+    this.falloAudio.set(false);
+    const ops = DURACIONES.filter((m) => disponible(RUTA[e][m]));
+    this.tiempo.set(ops.length === 1 ? ops[0] : null); // con una sola opción, no se pregunta el tiempo
+  }
+
+  reiniciar(): void {
+    this.estado.set(null);
+    this.tiempo.set(null);
+    this.registrado.set(false);
+    this.falloEnvio.set(false);
   }
 
   reproducida(p: Pausa): void {
-    if (this.contadas.has(p.id)) return; // cuenta una vez por pausa y por visita
+    if (this.contadas.has(p.id)) return; // una vez por pausa y por visita
     this.contadas.add(p.id);
     this.tracking.evento('pausa_reproducida');
   }
 
-  async guardar(): Promise<void> {
-    if (this.form.invalid) { this.form.markAllAsTouched(); return; }
-    this.enviando.set(true);
+  async responder(resultado: Resultado): Promise<void> {
+    const p = this.pausa();
+    const e = this.estado();
+    if (!p || !e || this.registrado()) return;
     this.falloEnvio.set(false);
-    const ok = await this.tracking.progreso(this.form.getRawValue());
-    this.enviando.set(false);
-    if (!ok) { this.falloEnvio.set(true); return; }
-    this.form.reset({ antes: 0, despues: 0, pausa: '' });
-    this.guardado.set(true);
+    const ok = await this.tracking.progreso({ estado: e, pausa: p.titulo, minutos: p.minutos, resultado });
+    if (ok) this.registrado.set(true);
+    else this.falloEnvio.set(true);
   }
 }

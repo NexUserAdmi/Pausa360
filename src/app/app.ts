@@ -2,8 +2,8 @@ import { Component, inject, signal, viewChild } from '@angular/core';
 import { LeadForm } from './lead-form';
 import { MockupHero } from './mockup-hero';
 import { PausaSos } from './pausa-sos';
-import { Tracking } from './tracking';
 import { Piloto } from './piloto';
+import { Tracking } from './tracking';
 
 @Component({
   selector: 'app-root',
