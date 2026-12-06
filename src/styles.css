@@ -1,11 +1,11 @@
 :root {
-  --pino: #123b36;      /* texto y fondos oscuros */
-  --bruma: #eef5f2;     /* fondo suave de secciones alternas */
-  --agua: #1f7a7a;      /* acento principal */
-  --ambar: #f0a93b;     /* botón de conversión */
-  --linea: #d3e2dc;
-  --suave: #4a6560;     /* texto secundario */
-  --fondo: #fbfcfb;
+  --pino: #1b2256;      /* azul marino profundo: texto y títulos */
+  --bruma: #f3effc;     /* lavanda suave: fondo de secciones alternas */
+  --agua: #7b3fe4;      /* violeta: acento secundario */
+  --ambar: #de127a;     /* magenta vibrante: botones principales */
+  --linea: #e2dcf2;     /* borde lavanda sutil */
+  --suave: #52587a;     /* texto secundario */
+  --fondo: #fcfbfe;     /* fondo general claro */
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
@@ -16,6 +16,6 @@ h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; }
 h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; }
 a { color: var(--agua); }
 :focus-visible { outline: 3px solid var(--agua); outline-offset: 2px; }
-.boton { display: inline-block; padding: .75em 1.4em; border-radius: 999px; background: var(--ambar); color: var(--pino); font-weight: 700; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.boton { display: inline-block; padding: .75em 1.4em; border-radius: 999px; background: var(--ambar); color: #fff; font-weight: 700; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .boton:hover { filter: brightness(.95); }
 .boton-sec { background: transparent; color: var(--pino); border: 2px solid var(--pino); }

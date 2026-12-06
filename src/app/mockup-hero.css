@@ -8,11 +8,11 @@ figcaption { margin-top: .8rem; text-align: center; color: var(--suave); font-si
 .laptop { width: 88%; }
 .marco { border: 10px solid var(--pino); border-bottom-width: 12px; border-radius: 14px 14px 0 0; background: var(--pino); }
 .laptop .vista { aspect-ratio: 16 / 10; container-type: inline-size; overflow: hidden; border-radius: 4px; background: #fff; }
-.base { position: relative; height: 12px; width: 112%; margin-left: -6%; background: #0c2824; border-radius: 0 0 16px 16px; }
-.base::after { content: ''; position: absolute; left: 50%; top: 0; width: 18%; height: 5px; transform: translateX(-50%); border-radius: 0 0 8px 8px; background: #2c4f4a; }
+.base { position: relative; height: 12px; width: 112%; margin-left: -6%; background: #11163b; border-radius: 0 0 16px 16px; }
+.base::after { content: ''; position: absolute; left: 50%; top: 0; width: 18%; height: 5px; transform: translateX(-50%); border-radius: 0 0 8px 8px; background: #323b7a; }
 
 /* Celular */
-.movil { position: absolute; right: 0; bottom: 0; width: 29%; padding: 5px; border-radius: 22px; background: var(--pino); box-shadow: 0 10px 28px rgba(18, 59, 54, .35); }
+.movil { position: absolute; right: 0; bottom: 0; width: 29%; padding: 5px; border-radius: 22px; background: var(--pino); box-shadow: 0 10px 28px rgba(27, 34, 86, .32); }
 .movil .vista { aspect-ratio: 9 / 19; container-type: inline-size; overflow: hidden; border-radius: 17px; background: #fff; }
 
 /* Pantalla de la app (se reutiliza en ambos). Tamaños en em: cada dispositivo fija su font-size. */
@@ -24,12 +24,12 @@ figcaption { margin-top: .8rem; text-align: center; color: var(--suave); font-si
 .laptop .comenzar { margin-right: 24%; }
 .barra-app { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2em; }
 .marca { font-weight: 800; }
-.sos { padding: .15em .7em; border-radius: 999px; background: var(--ambar); font-weight: 800; font-size: .85em; }
+.sos { padding: .15em .7em; border-radius: 999px; background: var(--ambar); color: #fff; font-weight: 800; font-size: .85em; }
 .saludo { margin: 0 0 .7em; font-size: 1.55em; font-weight: 800; line-height: 1.15; }
 .fichas, .tiempos { display: flex; flex-wrap: wrap; gap: .4em; }
 .fichas span, .tiempos span { padding: .35em .8em; border: 1px solid var(--linea); border-radius: 999px; background: #fff; font-weight: 500; }
 .fichas .activa, .tiempos .activa { border-color: var(--agua); background: var(--agua); color: #fff; font-weight: 700; }
 .tiempos .activa { border-color: var(--pino); background: var(--pino); }
 .etiqueta-app { margin: 1em 0 .4em; font-weight: 700; color: var(--suave); }
-.comenzar { display: block; margin-top: 1em; padding: .6em; border-radius: 999px; background: var(--ambar); text-align: center; font-weight: 800; }
+.comenzar { display: block; margin-top: 1em; padding: .6em; border-radius: 999px; background: var(--ambar); color: #fff; text-align: center; font-weight: 800; }
 .movil .extra { display: none; }
