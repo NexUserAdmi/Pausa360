@@ -2,14 +2,34 @@
 .logo { display: flex; gap: .6rem; align-items: center; text-decoration: none; color: var(--pino); font-size: 1.6rem; }
 .logo span:last-child { display: flex; flex-direction: column; font-size: 1rem; line-height: 1.2; }
 .logo small { color: var(--suave); font-size: .72rem; }
+.marca-num { color: var(--ambar); }
 nav { display: flex; gap: 1.2rem; margin-left: auto; }
 nav a { color: var(--pino); text-decoration: none; font-weight: 500; }
 nav a:hover { color: var(--agua); }
+.boton-ingresar { display: inline-flex; align-items: center; gap: .45rem; padding: .55em 1.2em; white-space: nowrap; }
 
-.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center; padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
-.etiqueta { color: var(--agua); font-weight: 700; margin: 0 0 1rem; }
-.sub { font-size: 1.15rem; color: var(--suave); max-width: 55ch; }
+.hero-banda { background: radial-gradient(circle at 12% 20%, rgba(123, 63, 228, .12), transparent 40%), radial-gradient(circle at 88% 75%, rgba(222, 18, 122, .1), transparent 42%), linear-gradient(135deg, #f4effd 0%, #fcfbfe 52%, #efe8fb 100%); border-bottom: 1px solid var(--linea); }
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 2.5rem; align-items: center; padding: 3.5rem 1.5rem; max-width: 1120px; margin: 0 auto; }
+.badge-conoce { display: inline-block; padding: .28em .95em; border-radius: 999px; background: var(--ambar); color: #fff; font-weight: 800; font-size: 1rem; transform: rotate(-3deg); margin-bottom: .7rem; }
+.hero-marca { display: flex; align-items: center; gap: .8rem; margin-bottom: .9rem; }
+.hero-marca h1 { margin: 0; font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.05; }
+.hero-marca h1 span { color: var(--ambar); }
+.sub { font-size: 1.15rem; color: var(--pino); max-width: 48ch; margin: 0 0 1.4rem; }
+.boton-cta { display: inline-flex; align-items: center; gap: .6rem; padding: .8em 1.4em; font-size: 1.05rem; box-shadow: 0 8px 20px rgba(222, 18, 122, .25); }
+.flecha { display: inline-grid; place-items: center; width: 1.55em; height: 1.55em; border-radius: 50%; background: #fff; color: var(--ambar); font-weight: 800; line-height: 1; }
 .confianza { color: var(--suave); font-size: .9rem; margin-top: 1rem; }
+
+.resumen-banda { padding: 2.4rem 1.5rem 1rem; max-width: 1120px; margin: 0 auto; }
+.titulo-lineas { display: flex; align-items: center; gap: 1rem; text-align: center; font-size: clamp(1.25rem, 2.5vw, 1.7rem); margin: 0 0 1.5rem; }
+.titulo-lineas::before, .titulo-lineas::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--agua)); opacity: .45; }
+.titulo-lineas::after { background: linear-gradient(90deg, var(--agua), transparent); }
+.resumen-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.resumen-card { display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; align-items: center; padding: 1rem; border: 1px solid var(--linea); border-radius: 18px; background: linear-gradient(180deg, #fff 0%, #f8f5fe 100%); color: var(--pino); text-decoration: none; box-shadow: 0 6px 18px rgba(27, 34, 86, .06); transition: transform .15s, border-color .15s; }
+.resumen-card:hover, .resumen-card:focus-visible { transform: translateY(-2px); border-color: var(--agua); }
+.resumen-icono { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 14px; background: var(--bruma); font-size: 1.45rem; }
+.resumen-card h3 { font-size: 1rem; margin: 0 0 .2rem; }
+.resumen-card p { font-size: .85rem; color: var(--suave); margin: 0; line-height: 1.35; }
+.resumen-flecha { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--agua); color: #fff; font-weight: 800; line-height: 1; }
 
 .seccion { padding: 4rem 1.5rem; max-width: 1100px; margin: 0 auto; }
 .alterna { max-width: none; background: var(--bruma); }
@@ -20,10 +40,14 @@ nav a:hover { color: var(--agua); }
 .pie { background: var(--pino); color: #e6e3f5; padding: 2rem 1.5rem; text-align: center; }
 .pie p { margin: .3rem 0; }
 
+@media (max-width: 1000px) {
+  .resumen-grid { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 800px) {
   nav { display: none; }
   .barra { justify-content: space-between; }
   .hero, .formulario { grid-template-columns: 1fr; padding-top: 2.5rem; }
+  .resumen-grid { grid-template-columns: 1fr; }
 }
 
 /* Contenido de secciones */

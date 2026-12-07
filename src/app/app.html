@@ -4,32 +4,85 @@
 <header class="barra">
   <a class="logo" href="#inicio">
     <span aria-hidden="true">
-      <img src="logo/logo-svg.svg" alt="Descripción" width="70">
+      <img src="logo/logo-svg.svg" alt="Pausa Activa 360" width="48">
     </span>
-    <span><strong>Pausa Activa 360</strong><small>Bienestar laboral en tu jornada de atención</small></span>
+    <span><strong>Pausa Activa <span class="marca-num">360</span></strong><small>Bienestar laboral en tu jornada de atención</small></span>
   </a>
   <nav aria-label="Principal">
-    <a href="#problema">Problema</a>
-    <a href="#como-funciona">Cómo funciona</a>
-    <a href="#modulos">Módulos</a>
+    <a href="#inicio">Inicio</a>
+    <a href="#problema">¿Qué es?</a>
+    <a href="#modulos">Funciones</a>
     <a href="#beneficios">Beneficios</a>
+    <a href="#formulario">Contáctanos</a>
   </nav>
-  <a class="boton" href="#formulario" (click)="clicCta()">Solicitar piloto gratuito</a>
+  <a class="boton boton-ingresar" href="#/piloto">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5" />
+    </svg>
+    Ingresar
+  </a>
 </header>
 
 <main>
-  <section id="inicio" class="hero">
-    <div>
-      <p class="etiqueta">Bienestar laboral para equipos de atención al paciente · Clínicas privadas de Piura</p>
-      <h1>Que tu equipo haga pausas reales, sin dejar de atender.</h1>
-      <p class="sub">Micro-pausas activas de 1, 3 y 5 minutos para el personal de admisión, recepción y atención al paciente. Sin equipos especiales y sin descuidar la atención.</p>
-      <div class="acciones">
-        <a class="boton" href="#formulario" (click)="clicCta()">Solicitar piloto gratuito</a>
-        <button type="button" class="boton boton-sec" (click)="abrirSos()">Probar Pausa SOS (60 s)</button>
+  <section id="inicio" class="hero-banda">
+    <div class="hero">
+      <div class="hero-contenido">
+        <span class="badge-conoce">Conoce</span>
+        <div class="hero-marca">
+          <img src="logo/logo-svg.svg" alt="" width="56">
+          <h1>Pausa Activa <span>360</span></h1>
+        </div>
+        <p class="sub">La plataforma que te ayuda a reducir el estrés, recuperar tu energía y mantener tu bienestar en el trabajo.</p>
+        <div class="acciones">
+          <a class="boton boton-cta" href="#formulario" (click)="clicCta()">
+            ¡Activa tu bienestar hoy!
+            <span class="flecha" aria-hidden="true">→</span>
+          </a>
+          <button type="button" class="boton boton-sec" (click)="abrirSos()">Probar Pausa SOS (60 s)</button>
+        </div>
+        <p class="confianza">Piloto gratuito de 15 días · Sin instalaciones</p>
       </div>
-      <p class="confianza">Piloto gratuito de 15 días · Sin instalaciones · Pensado para Piura</p>
+      <app-mockup-hero />
     </div>
-    <app-mockup-hero />
+  </section>
+
+  <section class="resumen-banda" aria-labelledby="titulo-que-encontraras">
+    <h2 id="titulo-que-encontraras" class="titulo-lineas"><span>¿Qué encontrarás en Pausa Activa 360?</span></h2>
+    <div class="resumen-grid">
+      <a class="resumen-card" href="#modulos">
+        <span class="resumen-icono" aria-hidden="true">🧘</span>
+        <div>
+          <h3>Pausas activas</h3>
+          <p>Ejercicios breves de estiramiento y movilidad (3 a 5 minutos).</p>
+        </div>
+        <span class="resumen-flecha" aria-hidden="true">›</span>
+      </a>
+      <a class="resumen-card" href="#modulos">
+        <span class="resumen-icono" aria-hidden="true">🎧</span>
+        <div>
+          <h3>Bienestar emocional</h3>
+          <p>Técnicas de respiración, relajación y manejo del estrés.</p>
+        </div>
+        <span class="resumen-flecha" aria-hidden="true">›</span>
+      </a>
+      <a class="resumen-card" href="#modulos">
+        <span class="resumen-icono" aria-hidden="true">🏆</span>
+        <div>
+          <h3>Retos y actividades</h3>
+          <p>Desafíos semanales para promover hábitos saludables.</p>
+        </div>
+        <span class="resumen-flecha" aria-hidden="true">›</span>
+      </a>
+      <a class="resumen-card" href="#modulos">
+        <span class="resumen-icono" aria-hidden="true">📈</span>
+        <div>
+          <h3>Mi progreso</h3>
+          <p>Seguimiento de tus actividades y nivel de bienestar.</p>
+        </div>
+        <span class="resumen-flecha" aria-hidden="true">›</span>
+      </a>
+    </div>
   </section>
 
   <section id="problema" class="seccion">
