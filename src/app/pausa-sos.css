@@ -6,11 +6,15 @@ h2 { font-size: 1.3rem; margin-bottom: 1rem; }
 .cerrar:hover { background: var(--bruma); }
 .aviso, .progreso { color: var(--suave); font-size: .85rem; }
 
-.escenario { position: relative; width: 220px; height: 220px; margin: 0 auto 1rem; display: grid; place-items: center; }
+.escenario { position: relative; width: 220px; height: 220px; margin: 0 auto .6rem; display: grid; place-items: center; }
 .circulo { position: absolute; inset: 0; border-radius: 50%; background: var(--agua); opacity: .85; transform: scale(.55); transition-property: transform; transition-timing-function: ease-in-out; }
 .cuenta { position: relative; color: #fff; font-size: 2.2rem; font-weight: 800; }
 .fase { font-size: 1.3rem; font-weight: 700; margin: .3rem 0; }
 .mensaje { color: var(--agua); font-weight: 500; margin: 0 0 .5rem; min-height: 1.6em; }
+
+.sonido { display: inline-block; margin: 0 0 1rem; padding: .5em 1em; border: 1px solid var(--linea); border-radius: 999px; background: #fff; color: var(--pino); font: inherit; font-size: .9rem; cursor: pointer; }
+.sonido[aria-pressed='true'] { border-color: var(--agua); background: var(--bruma); }
+.progreso + .sonido { margin: .2rem 0 0; }
 
 .acciones { display: grid; gap: .7rem; justify-items: center; margin-top: 1.2rem; }
 @media (prefers-reduced-motion: reduce) { .circulo { transition: none !important; } }

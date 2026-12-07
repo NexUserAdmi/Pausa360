@@ -3,6 +3,8 @@ import { SOS } from './piloto-datos';
 import { Sensacion } from './sensacion';
 import { Sesion } from './sesion';
 import { Tracking } from './tracking';
+import { Onda } from './onda';
+import { Ambiente } from './ambiente';
 
 const DURACION = 60;   // segundos en total
 const CICLO = 12;      // 4 s inhalar + 2 s sostener + 6 s exhalar
@@ -21,7 +23,7 @@ export class SosControl {
 
 @Component({
   selector: 'app-pausa-sos',
-  imports: [Sensacion],
+  imports: [Sensacion, Onda],
   styleUrl: './pausa-sos.css',
   template: `
     <dialog #dlg aria-labelledby="sos-titulo" (close)="reiniciar()" (click)="fuera($event)">
@@ -32,7 +34,11 @@ export class SosControl {
         @switch (estado()) {
           @case ('inicio') {
             <p>Siéntate con la espalda recta y apoya los pies en el piso. Si puedes, baja la mirada. Cuando estés listo/a, comienza.</p>
+            <button type="button" class="sonido" [attr.aria-pressed]="sonido()" (click)="alternarSonido()">
+              {{ sonido() ? '🔊 Sonido relajante: activado' : '🔇 Sonido relajante: desactivado' }}
+            </button>
             <button type="button" class="boton" (click)="comenzar()" autofocus>Comenzar</button>
+            <p class="aviso">Usa audífonos si hay pacientes cerca.</p>
             <p class="aviso">Si sientes mareo o malestar, detente y respira con normalidad. Esta guía no reemplaza atención profesional.</p>
           }
           @case ('curso') {
@@ -40,9 +46,13 @@ export class SosControl {
               <div class="circulo" [style.transform]="'scale(' + escala() + ')'" [style.transition-duration]="duracion() + 's'"></div>
               <span class="cuenta" aria-hidden="true">{{ cuenta() }}</span>
             </div>
+            <app-onda [nivel]="nivelSos" [activa]="true" />
             <p class="fase" aria-live="polite">{{ frase() }}</p>
             <p class="mensaje">{{ mensaje() }}</p>
             <p class="progreso">Ciclo {{ ciclo() + 1 }} de 5 · quedan {{ restantes() }} s</p>
+            <button type="button" class="sonido" [attr.aria-pressed]="sonido()" (click)="alternarSonido()">
+              {{ sonido() ? '🔊 Sonido activado' : '🔇 Sonido desactivado' }}
+            </button>
           }
           @default {
             <p class="fase">Listo. Vuelve a tu atención con un ritmo más tranquilo.</p>
@@ -66,6 +76,8 @@ export class PausaSos implements OnDestroy {
   private readonly dlg = viewChild.required<ElementRef<HTMLDialogElement>>('dlg');
 
   readonly estado = signal<'inicio' | 'curso' | 'fin'>('inicio');
+  readonly sonido = signal(this.leerSonido());
+  private ambiente?: Ambiente;
   private readonly t = signal(0);
   private temporizador?: ReturnType<typeof setInterval>;
   private inicio = 0;
@@ -86,6 +98,12 @@ export class PausaSos implements OnDestroy {
   readonly escala = computed(() => (this.fase() === 'exhala' ? 0.55 : 1));
   readonly duracion = computed(() => (this.fase() === 'inhala' ? 4 : this.fase() === 'exhala' ? 6 : 0));
   readonly restantes = computed(() => Math.max(0, Math.ceil(DURACION - this.t())));
+
+  /** Nivel de la onda: sube al inhalar, se mantiene y baja al exhalar, igual que el sonido. */
+  readonly nivelSos = (): number => {
+    const d = ((performance.now() - this.inicio) / 1000) % CICLO;
+    return d < 4 ? 0.3 + 0.7 * (d / 4) : d < 6 ? 1 : 1 - 0.7 * ((d - 6) / 6);
+  };
 
   constructor() {
     this.control.registrar(() => this.abrir());
@@ -108,6 +126,8 @@ export class PausaSos implements OnDestroy {
   comenzar(): void {
     this.detener();
     this.t.set(0);
+    this.ambiente?.detener();
+    try { this.ambiente = new Ambiente(this.sonido(), DURACION, CICLO); } catch { this.ambiente = undefined; }
     this.estado.set('curso');
     this.inicio = performance.now();
     this.temporizador = setInterval(() => {
@@ -122,7 +142,16 @@ export class PausaSos implements OnDestroy {
     this.cerrar();
   }
 
+  alternarSonido(): void {
+    const v = !this.sonido();
+    this.sonido.set(v);
+    try { localStorage.setItem('pa360_sonido', v ? 'si' : 'no'); } catch { /* se ignora */ }
+    this.ambiente?.sonido(v);
+  }
+
   reiniciar(): void {
+    this.ambiente?.detener();
+    this.ambiente = undefined;
     this.detener();
     this.t.set(0);
     this.estado.set('inicio');
@@ -130,6 +159,7 @@ export class PausaSos implements OnDestroy {
 
   ngOnDestroy(): void {
     this.control.registrar(undefined);
+    this.ambiente?.detener();
     this.detener();
   }
 
@@ -137,7 +167,12 @@ export class PausaSos implements OnDestroy {
     this.detener();
     this.t.set(DURACION - 0.001);
     this.estado.set('fin');
+    this.ambiente?.detener(3500); // deja sonar la campana final
     this.tracking.evento('sos_completada');
+  }
+
+  private leerSonido(): boolean {
+    try { return localStorage.getItem('pa360_sonido') !== 'no'; } catch { return true; }
   }
 
   private detener(): void {
