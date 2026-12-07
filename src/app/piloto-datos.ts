@@ -33,13 +33,13 @@ export const ESTADOS: { id: Estado; texto: string; ayuda: string }[] = [
 
 // ---- Pausas por zona de tensión (1 y 3 min). Aún sin audio: agrega "archivo" cuando los tengas. ----
 export const CUELLO_1: Pausa = { id: 'cuello-1', archivo: 'cuello-1min.mp3', titulo: 'Cuello y hombros · 1 min', minutos: 1 };
-export const CUELLO_3: Pausa = { id: 'cuello-3', titulo: 'Cuello y hombros · 3 min', minutos: 3 };
+export const CUELLO_3: Pausa = { id: 'cuello-3', archivo: 'cuello-3min.mp3', titulo: 'Cuello y hombros · 3 min', minutos: 3 };
 export const ESPALDA_1: Pausa = { id: 'espalda-1', archivo: 'espalda-1min.mp3', titulo: 'Espalda baja · 1 min', minutos: 1 };
-export const ESPALDA_3: Pausa = { id: 'espalda-3', titulo: 'Espalda baja · 3 min', minutos: 3 };
+export const ESPALDA_3: Pausa = { id: 'espalda-3', archivo: 'espalda-3min.mp3', titulo: 'Espalda baja · 3 min', minutos: 3 };
 export const PIERNAS_1: Pausa = { id: 'piernas-1', archivo: 'piernas-1min.mp3', titulo: 'Piernas · 1 min', minutos: 1 };
-export const PIERNAS_3: Pausa = { id: 'piernas-3', titulo: 'Piernas · 3 min', minutos: 3 };
+export const PIERNAS_3: Pausa = { id: 'piernas-3', archivo: 'piernas-3min.mp3', titulo: 'Piernas · 3 min', minutos: 3 };
 export const VISTA_1: Pausa = { id: 'vista-1', archivo: 'vista-1min.mp3', titulo: 'Vista · 1 min', minutos: 1 };
-export const VISTA_3: Pausa = { id: 'vista-3', titulo: 'Vista · 3 min', minutos: 3 };
+export const VISTA_3: Pausa = { id: 'vista-3', archivo: 'vista-3min.mp3', titulo: 'Vista · 3 min', minutos: 3 };
 
 // ---- Pausa SOS, pausa de 5 minutos y audios de bienestar emocional ----
 export const SOS: Pausa = { id: 'sos', titulo: 'Pausa SOS', minutos: 1, sos: true };

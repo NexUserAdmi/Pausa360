@@ -1,6 +1,6 @@
 {
   "name": "Pausa Activa 360",
-  "short_name": "PausaActiva360",
+  "short_name": "PausaActiva 360",
   "description": "Bienestar laboral en tu jornada de atención: pausas activas de 1, 3 y 5 minutos.",
   "display": "standalone",
   "scope": "./",
