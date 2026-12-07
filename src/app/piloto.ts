@@ -42,7 +42,7 @@ function leerRuta(): Ruta {
           @case ('reto') { <app-vista-reto /> }
           @default {
             <h1>Hola, {{ primerNombre() }}</h1>
-            <p class="pl-sub">¿Qué necesitas ahora?</p>
+            <p class="pl-sub">¿Qué necesitas hoy?</p>
             <div class="pl-tarjetas">
               <a class="pl-tarjeta" href="#/piloto/pausas">
                 <span class="pl-icono" aria-hidden="true">🧘</span>
