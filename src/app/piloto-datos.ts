@@ -49,6 +49,8 @@ export const RESPIRACION: Pausa = { id: 'emo-respiracion', titulo: 'Respiración
 export const RECLAMO: Pausa = { id: 'emo-reclamo', titulo: 'Transición después de un reclamo', minutos: 2, archivo: 'Transicion_despues_de_un_reclamo.mp3' };
 export const EMERGENCIA: Pausa = { id: 'emo-emergencia', titulo: 'Reinicio después de una emergencia', minutos: 2, archivo: 'Reinicio_despues_de_una_emergencia.mp3' };
 
+export const EMOCIONALES: Pausa[] = [RECLAMO, RESPIRACION, EMERGENCIA];
+
 // ---- Qué pausa se sugiere según cómo te sientes y cuánto tiempo tienes ----
 export const RUTA: Record<Estado, Partial<Record<Minutos, Pausa>>> = {
   tenso: { 1: CUELLO_1, 3: ESPALDA_3, 5: cinco('tenso-5') },
@@ -70,7 +72,7 @@ export const TODAS: { titulo: string; pausas: Pausa[] }[] = [
 
 // ---- Retos: cambia SEMANA_ACTUAL a 2 cuando empiece la segunda semana del piloto ----
 export const SEMANA_ACTUAL = 1;
-export const RETOS = [
-  { semana: 1, titulo: 'Dos pausas al día', texto: 'Haz una pausa a media mañana y otra a media tarde. Elige el tiempo que tengas.' },
+export const RETOS: { semana: number; titulo: string; texto: string; metaDiaria?: number }[] = [
+  { semana: 1, titulo: 'Dos pausas al día', metaDiaria: 2, texto: 'Haz una pausa a media mañana y otra a media tarde. Elige el tiempo que tengas y cuéntanos cómo te sientes al terminar.' },
   { semana: 2, titulo: 'Descanso para la vista', texto: 'Cada dos horas frente a la pantalla, haz un descanso corto para la vista.' },
 ];

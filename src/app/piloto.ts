@@ -1,172 +1,94 @@
-import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, inject, signal, viewChild } from '@angular/core';
-import { PausaSos } from './pausa-sos';
-import { DURACIONES, ESTADOS, Estado, Minutos, Pausa, RETOS, RUTA, SEMANA_ACTUAL, TODAS, disponible } from './piloto-datos';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Login } from './login';
+import { PausaSos, SosControl } from './pausa-sos';
+import { Sesion } from './sesion';
 import { Tracking } from './tracking';
+import { VistaEmocional } from './vista-emocional';
+import { VistaPausas } from './vista-pausas';
+import { VistaReto } from './vista-reto';
 
-type Resultado = 'mejor' | 'igual' | 'peor';
+type Ruta = 'inicio' | 'pausas' | 'emocional' | 'reto';
+
+function leerRuta(): Ruta {
+  const h = location.hash;
+  if (h.startsWith('#/piloto/pausas')) return 'pausas';
+  if (h.startsWith('#/piloto/emocional')) return 'emocional';
+  if (h.startsWith('#/piloto/reto')) return 'reto';
+  return 'inicio';
+}
 
 @Component({
   selector: 'app-piloto',
-  imports: [NgTemplateOutlet, PausaSos],
-  styleUrl: './piloto.css',
+  imports: [Login, PausaSos, VistaPausas, VistaEmocional, VistaReto],
   template: `
-    <header class="barra">
-      <a class="logo" href="#inicio">
-        <span aria-hidden="true">
-          <img src="logo/logo-svg.svg" alt="Descripción" width="70">
-        </span>
-        <span><strong>Pausa Activa 360 · Piloto</strong></span>
-      </a>
-      <a href="#inicio">Página principal</a>
-    </header>
-
-    <main>
-      @if (reto) {
-        <p class="reto"><strong>Reto de la semana: {{ reto.titulo }}.</strong> {{ reto.texto }}</p>
-      }
-
-      @if (!estado()) {
-        <h1>¿Cómo te sientes ahora mismo?</h1>
-        <div class="rejilla">
-          @for (e of estados; track e.id) {
-            <button type="button" class="opcion" (click)="elegirEstado(e.id)">
-              <strong>{{ e.texto }}</strong><small>{{ e.ayuda }}</small>
-            </button>
-          }
+    @if (!sesion.activa()) {
+      <app-login />
+    } @else {
+      <header class="pl-barra">
+        <a class="pl-marca" href="#/piloto">
+          <img src="logo/logo-svg.svg" alt="" width="36">
+          <span>Pausa Activa 360</span>
+        </a>
+        <div class="pl-usuario">
+          <span class="pl-nombre">{{ sesion.cuenta()?.nombre }}</span>
+          <button type="button" class="pl-enlace" (click)="sesion.salir()">Salir</button>
         </div>
-      } @else if (!pausa()) {
-        @if (opciones().length === 0) {
-          <h1>Estamos preparando estas pausas</h1>
-          <p>Todavía no hay audio para esta opción. Mientras tanto, prueba la Pausa SOS o mira todas las pausas.</p>
-          <button type="button" class="boton" (click)="sos().abrir()">Pausa SOS · 60 segundos</button>
-        } @else {
-          <h1>¿Cuánto tiempo tienes?</h1>
-          <div class="fila">
-            @for (m of opciones(); track m) {
-              <button type="button" class="opcion tiempo" (click)="tiempo.set(m)">{{ m }} {{ m === 1 ? 'minuto' : 'minutos' }}</button>
-            }
-          </div>
-        }
-        <button type="button" class="enlace" (click)="reiniciar()">← Cambiar cómo me siento</button>
-      } @else {
-        <h1>{{ pausa()!.titulo }}</h1>
-        <p class="duracion">{{ pausa()!.minutos }} {{ pausa()!.minutos === 1 ? 'minuto' : 'minutos' }}</p>
-        @if (pausa()!.sos) {
-          <button type="button" class="boton" (click)="sos().abrir()">Comenzar Pausa SOS</button>
-        } @else {
-          <ng-container *ngTemplateOutlet="reproductor; context: { $implicit: pausa() }" />
-        }
+      </header>
 
-        <h2>¿Cómo te sientes ahora?</h2>
-        @if (registrado()) {
-          <p class="exito" role="status">¡Gracias! Tu respuesta quedó guardada.</p>
-          <button type="button" class="boton" (click)="reiniciar()">Hacer otra pausa</button>
-        } @else {
-          <div class="fila">
-            <button type="button" class="opcion tiempo" (click)="responder('mejor')">🙂 Mejor</button>
-            <button type="button" class="opcion tiempo" (click)="responder('igual')">😐 Igual</button>
-            <button type="button" class="opcion tiempo" (click)="responder('peor')">🙁 Peor</button>
-          </div>
-          @if (falloEnvio()) { <p class="error" role="alert">No pudimos guardar tu respuesta. Inténtalo de nuevo.</p> }
-          <button type="button" class="enlace" (click)="reiniciar()">← Elegir otra pausa</button>
-        }
-      }
-
-      <button type="button" class="sos-fijo" (click)="sos().abrir()">Pausa SOS</button>
-
-      <details class="todas">
-        <summary>Ver todas las pausas</summary>
-        @for (g of todas; track g.titulo) {
-          <h3>{{ g.titulo }}</h3>
-          @for (p of g.pausas; track p.id) {
-            <div class="item">
-              <strong>{{ p.titulo }}</strong>
-              @if (p.sos) {
-                <button type="button" class="enlace" (click)="sos().abrir()">Abrir guía</button>
-              } @else {
-                <ng-container *ngTemplateOutlet="reproductor; context: { $implicit: p }" />
-              }
+      <main class="pl-main">
+        @switch (ruta()) {
+          @case ('pausas') { <app-vista-pausas /> }
+          @case ('emocional') { <app-vista-emocional /> }
+          @case ('reto') { <app-vista-reto /> }
+          @default {
+            <h1>Hola, {{ primerNombre() }}</h1>
+            <p class="pl-sub">¿Qué necesitas ahora?</p>
+            <div class="pl-tarjetas">
+              <a class="pl-tarjeta" href="#/piloto/pausas">
+                <span class="pl-icono" aria-hidden="true">🧘</span>
+                <strong>Pausas activas</strong>
+                <small>Estiramientos de 1 a 5 minutos según cómo te sientes</small>
+              </a>
+              <a class="pl-tarjeta" href="#/piloto/emocional">
+                <span class="pl-icono" aria-hidden="true">🎧</span>
+                <strong>Bienestar emocional</strong>
+                <small>Audios para escuchar sin mirar el celular</small>
+              </a>
+              <button type="button" class="pl-tarjeta" (click)="sos.abrir()">
+                <span class="pl-icono" aria-hidden="true">🆘</span>
+                <strong>Pausa SOS</strong>
+                <small>60 segundos para bajar las revoluciones</small>
+              </button>
+              <a class="pl-tarjeta" href="#/piloto/reto">
+                <span class="pl-icono" aria-hidden="true">🏆</span>
+                <strong>Retos y mi progreso</strong>
+                <small>Tu reto de la semana y cómo te has sentido</small>
+              </a>
             </div>
           }
         }
-      </details>
+      </main>
 
-      <p class="aviso">Si sientes dolor o mareo, detente. Estas pausas no reemplazan atención médica ni psicológica.</p>
-    </main>
-
-    <ng-template #reproductor let-p>
-      @if (p.archivo) {
-        <audio controls preload="none" [src]="'audio/' + p.archivo" (play)="reproducida(p)" (error)="falloAudio.set(true)"></audio>
-        @if (falloAudio()) { <p class="error">No pudimos cargar el audio. Revisa tu conexión.</p> }
-      } @else {
-        <span class="pronto">Audio en preparación</span>
+      @if (ruta() !== 'inicio') {
+        <button type="button" class="pl-sos" (click)="sos.abrir()">Pausa SOS</button>
       }
-      @if (p.enlace) { <a [href]="p.enlace" target="_blank" rel="noopener">Ver video</a> }
-    </ng-template>
-
-    <app-pausa-sos />
+      <app-pausa-sos />
+    }
   `,
 })
 export class Piloto {
-  private readonly tracking = inject(Tracking);
-  protected readonly sos = viewChild.required(PausaSos);
-
-  readonly estados = ESTADOS;
-  readonly todas = TODAS;
-  readonly reto = RETOS.find((r) => r.semana === SEMANA_ACTUAL);
-
-  readonly estado = signal<Estado | null>(null);
-  readonly tiempo = signal<Minutos | null>(null);
-  readonly registrado = signal(false);
-  readonly falloEnvio = signal(false);
-  readonly falloAudio = signal(false);
-  private readonly contadas = new Set<string>();
-
-  /** Solo los tiempos que tienen audio para el estado elegido. */
-  readonly opciones = computed<Minutos[]>(() => {
-    const e = this.estado();
-    return e ? DURACIONES.filter((m) => disponible(RUTA[e][m])) : [];
-  });
-
-  readonly pausa = computed<Pausa | undefined>(() => {
-    const e = this.estado();
-    const t = this.tiempo();
-    return e && t ? RUTA[e][t] : undefined;
-  });
+  protected readonly sesion = inject(Sesion);
+  protected readonly sos = inject(SosControl);
+  readonly ruta = signal<Ruta>(leerRuta());
 
   constructor() {
-    this.tracking.evento('piloto_visita');
+    if (this.sesion.activa()) inject(Tracking).evento('piloto_visita');
+    const alCambiar = () => { this.ruta.set(leerRuta()); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', alCambiar);
+    inject(DestroyRef).onDestroy(() => window.removeEventListener('hashchange', alCambiar));
   }
 
-  elegirEstado(e: Estado): void {
-    this.estado.set(e);
-    this.registrado.set(false);
-    this.falloAudio.set(false);
-    const ops = DURACIONES.filter((m) => disponible(RUTA[e][m]));
-    this.tiempo.set(ops.length === 1 ? ops[0] : null); // con una sola opción, no se pregunta el tiempo
-  }
-
-  reiniciar(): void {
-    this.estado.set(null);
-    this.tiempo.set(null);
-    this.registrado.set(false);
-    this.falloEnvio.set(false);
-  }
-
-  reproducida(p: Pausa): void {
-    if (this.contadas.has(p.id)) return; // una vez por pausa y por visita
-    this.contadas.add(p.id);
-    this.tracking.evento('pausa_reproducida');
-  }
-
-  async responder(resultado: Resultado): Promise<void> {
-    const p = this.pausa();
-    const e = this.estado();
-    if (!p || !e || this.registrado()) return;
-    this.falloEnvio.set(false);
-    const ok = await this.tracking.progreso({ estado: e, pausa: p.titulo, minutos: p.minutos, resultado });
-    if (ok) this.registrado.set(true);
-    else this.falloEnvio.set(true);
+  primerNombre(): string {
+    return (this.sesion.cuenta()?.nombre ?? '').split(' ')[0];
   }
 }

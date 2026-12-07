@@ -1,4 +1,7 @@
-import { Component, ElementRef, OnDestroy, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, Injectable, OnDestroy, computed, inject, signal, viewChild } from '@angular/core';
+import { SOS } from './piloto-datos';
+import { Sensacion } from './sensacion';
+import { Sesion } from './sesion';
 import { Tracking } from './tracking';
 
 const DURACION = 60;   // segundos en total
@@ -8,8 +11,17 @@ const MENSAJES = [
 ];
 const FRASES = { inhala: 'Inhala por la nariz', sosten: 'Sostén suave', exhala: 'Exhala lento por la boca' };
 
+/** Permite abrir la guía SOS desde cualquier pantalla del piloto. */
+@Injectable({ providedIn: 'root' })
+export class SosControl {
+  private accion?: () => void;
+  registrar(accion?: () => void): void { this.accion = accion; }
+  abrir(): void { this.accion?.(); }
+}
+
 @Component({
   selector: 'app-pausa-sos',
+  imports: [Sensacion],
   styleUrl: './pausa-sos.css',
   template: `
     <dialog #dlg aria-labelledby="sos-titulo" (close)="reiniciar()" (click)="fuera($event)">
@@ -34,6 +46,7 @@ const FRASES = { inhala: 'Inhala por la nariz', sosten: 'Sostén suave', exhala:
           }
           @default {
             <p class="fase">Listo. Vuelve a tu atención con un ritmo más tranquilo.</p>
+            @if (sesion.activa()) { <app-sensacion estado="sos" [pausa]="pausaSos" /> }
             <div class="acciones">
               <button type="button" class="boton boton-sec" (click)="comenzar()">Hacer otra vez</button>
               <a class="boton" href="#formulario" (click)="irAlPiloto()">Solicitar piloto gratuito</a>
@@ -47,6 +60,9 @@ const FRASES = { inhala: 'Inhala por la nariz', sosten: 'Sostén suave', exhala:
 })
 export class PausaSos implements OnDestroy {
   private readonly tracking = inject(Tracking);
+  private readonly control = inject(SosControl);
+  protected readonly sesion = inject(Sesion);
+  protected readonly pausaSos = SOS;
   private readonly dlg = viewChild.required<ElementRef<HTMLDialogElement>>('dlg');
 
   readonly estado = signal<'inicio' | 'curso' | 'fin'>('inicio');
@@ -70,6 +86,10 @@ export class PausaSos implements OnDestroy {
   readonly escala = computed(() => (this.fase() === 'exhala' ? 0.55 : 1));
   readonly duracion = computed(() => (this.fase() === 'inhala' ? 4 : this.fase() === 'exhala' ? 6 : 0));
   readonly restantes = computed(() => Math.max(0, Math.ceil(DURACION - this.t())));
+
+  constructor() {
+    this.control.registrar(() => this.abrir());
+  }
 
   abrir(): void {
     this.reiniciar();
@@ -109,6 +129,7 @@ export class PausaSos implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.control.registrar(undefined);
     this.detener();
   }
 

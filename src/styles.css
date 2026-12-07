@@ -19,3 +19,74 @@ a { color: var(--agua); }
 .boton { display: inline-block; padding: .75em 1.4em; border-radius: 999px; background: var(--ambar); color: #fff; font-weight: 700; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .boton:hover { filter: brightness(.95); }
 .boton-sec { background: transparent; color: var(--pino); border: 2px solid var(--pino); }
+
+/* ===== App del piloto (login y pantallas) ===== */
+.pl-barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .7rem 1rem; background: var(--fondo); border-bottom: 1px solid var(--linea); }
+.pl-marca { display: flex; align-items: center; gap: .5rem; color: var(--pino); font-weight: 800; text-decoration: none; }
+.pl-usuario { display: flex; align-items: center; gap: .8rem; color: var(--suave); font-size: .9rem; }
+.pl-nombre { display: none; }
+.pl-main { width: min(100%, 960px); margin: 0 auto; padding: 1.2rem 1rem 6rem; }
+.pl-main h1, .pl-login h1 { margin: .3rem 0 .5rem; font-size: clamp(1.5rem, 4vw, 2rem); }
+.pl-main h2 { margin: 1.6rem 0 .7rem; font-size: 1.15rem; }
+.pl-main h3 { margin: 1.2rem 0 .3rem; font-size: 1rem; color: var(--agua); }
+.pl-sub { margin: 0 0 1.2rem; color: var(--suave); }
+.pl-volver { display: inline-block; margin-bottom: .4rem; padding: .5rem 0; color: var(--agua); font-weight: 700; text-decoration: none; }
+.pl-enlace { padding: .4rem 0; border: 0; background: none; color: var(--agua); font: inherit; text-decoration: underline; cursor: pointer; }
+.pl-main > .pl-enlace, .pl-main > app-vista-pausas > .pl-enlace { display: block; margin-top: 1rem; }
+
+.pl-tarjetas { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.pl-tarjeta { display: flex; flex-direction: column; gap: .35rem; min-height: 160px; padding: 1.1rem; border: 2px solid var(--linea); border-radius: 18px; background: #fff; color: var(--pino); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.pl-tarjeta:hover, .pl-tarjeta:focus-visible { border-color: var(--agua); }
+.pl-tarjeta strong { font-size: 1.1rem; line-height: 1.2; }
+.pl-tarjeta small { color: var(--suave); line-height: 1.35; }
+.pl-icono { font-size: 1.9rem; }
+
+.pl-rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.pl-fila { display: flex; flex-wrap: wrap; gap: .8rem; }
+.pl-lista { display: grid; gap: .6rem; }
+.pl-opcion { display: grid; gap: .2rem; min-height: 60px; padding: 1rem; border: 2px solid var(--linea); border-radius: 16px; background: #fff; color: var(--pino); font: inherit; text-align: left; cursor: pointer; }
+.pl-opcion:hover, .pl-opcion:focus-visible, .pl-sel { border-color: var(--agua); }
+.pl-opcion strong { font-size: 1.05rem; }
+.pl-opcion small { color: var(--suave); }
+.pl-opcion:disabled { opacity: .6; cursor: progress; }
+.pl-corta { flex: 1 1 110px; text-align: center; font-weight: 700; }
+.pl-item-fila { grid-template-columns: 1fr auto; align-items: center; }
+.pl-detalle, .pl-sensacion { margin-top: 1rem; }
+.pl-main audio, .pl-sensacion + audio { width: 100%; margin: .4rem 0; }
+.pl-pronto { color: var(--suave); font-style: italic; }
+.pl-todas { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--linea); }
+.pl-todas summary { cursor: pointer; font-weight: 700; }
+.pl-item { display: grid; gap: .3rem; padding: .5rem 0; }
+
+.pl-exito { padding: .8rem 1rem; border-radius: 12px; background: var(--bruma); font-weight: 500; }
+.pl-error { color: #b3261e; font-weight: 500; }
+.pl-aviso { color: var(--suave); font-size: .85rem; }
+.pl-sos { position: fixed; right: 1rem; bottom: 1rem; z-index: 5; padding: .85em 1.3em; border: 0; border-radius: 999px; background: var(--ambar); color: #fff; font: inherit; font-weight: 800; box-shadow: 0 6px 18px rgba(27, 34, 86, .3); cursor: pointer; }
+
+.pl-reto { padding: 1rem 1.1rem; border-left: 4px solid var(--ambar); border-radius: 0 14px 14px 0; background: var(--bruma); }
+.pl-reto h2 { margin-top: 0; }
+.pl-prog { height: 10px; border-radius: 999px; background: #fff; overflow: hidden; }
+.pl-prog span { display: block; height: 100%; background: var(--agua); transition: width .4s; }
+.pl-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+.pl-stats div { display: grid; padding: .9rem .6rem; border: 1px solid var(--linea); border-radius: 14px; background: #fff; text-align: center; }
+.pl-stats strong { font-size: 1.6rem; }
+.pl-stats small { color: var(--suave); }
+.pl-recientes { padding: 0; list-style: none; }
+.pl-recientes li { display: grid; grid-template-columns: auto 1fr auto; gap: .6rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--linea); }
+
+.pl-login { width: min(100%, 400px); margin: 0 auto; padding: 2.5rem 1.2rem; text-align: center; }
+.pl-logo { margin: 0; font-size: 2.6rem; }
+.pl-login form { display: grid; gap: 1rem; margin: 1.2rem 0; text-align: left; }
+.pl-login label { display: grid; gap: .3rem; font-weight: 500; }
+.pl-login input { width: 100%; padding: .75em .8em; border: 1px solid #c5bddb; border-radius: 10px; background: #fff; color: var(--pino); font: inherit; font-size: 1rem; }
+.pl-clave { display: grid; grid-template-columns: 1fr auto; gap: .5rem; }
+.pl-clave button { padding: 0 .9rem; border: 1px solid #c5bddb; border-radius: 10px; background: #fff; color: var(--pino); font: inherit; cursor: pointer; }
+
+@media (min-width: 700px) { .pl-nombre { display: inline; } }
+@media (min-width: 900px) {
+  .pl-main { padding-top: 2rem; }
+  .pl-tarjetas { grid-template-columns: repeat(4, 1fr); }
+  .pl-tarjeta { min-height: 200px; }
+  .pl-rejilla { grid-template-columns: repeat(4, 1fr); }
+  .pl-main > h1, .pl-main > .pl-sub, .pl-main > app-vista-pausas, .pl-main > app-vista-emocional, .pl-main > app-vista-reto { max-width: 680px; }
+}
